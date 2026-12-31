@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Roleplay Relay is an independent userscript for generating and enhancing Secrets.ai replies.">
+<title>Roleplay Relay — Install &amp; Guide</title>
+<style>
+:root{--bg:#100f19;--panel:#1b1929;--text:#f4f2ff;--muted:#c4bfd8;--accent:#a78bfa;--line:#38324b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#29204b 0,transparent 35rem),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}
+a{color:#cbb9ff;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #cbb9ff;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:#100f19ed}
+nav,main,footer{max-width:1040px;margin:auto;padding:20px clamp(18px,4vw,42px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:19px;color:var(--text);text-decoration:none}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.hero{padding:clamp(34px,7vw,84px) 0 48px;max-width:780px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.035em;margin:0 0 14px}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);max-width:720px}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem)}
+h3{font-size:1.1rem;letter-spacing:-.015em}
+p{margin:0 0 14px}
+.lead{font-size:clamp(1.05rem,2.6vw,1.23rem);color:var(--muted);max-width:650px}
+.meta{color:var(--muted);font-size:14px;margin:18px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;background:#a78bfa;color:#151020}
+.button.secondary{background:#282337;color:#f4f2ff;border:1px solid var(--line)}
+section{margin:0 0 42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--panel);padding:22px;border-radius:16px;border:1px solid var(--line)}
+.card p:last-child{margin-bottom:0}
+.card p,li,.muted{color:var(--muted)}
+ol,ul{padding-left:1.4em;margin:12px 0}
+li{padding-left:4px;margin:7px 0}
+li strong{color:var(--text)}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{counter-increment:step;position:relative;padding:16px 16px 16px 62px;background:var(--panel);border-radius:12px;margin-bottom:10px;border:1px solid var(--line)}
+.steps li:before{content:counter(step);position:absolute;left:17px;top:18px;background:#352751;color:#e5d8ff;font-weight:700;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.steps strong{display:block;margin-bottom:3px}
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:480px;margin:18px 0}
+.control{text-align:center;color:var(--muted);font-size:13px}
+.symbol{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 7px;background:#7550c5;border-radius:13px;color:white;font-size:27px;font-weight:600;line-height:1}
+.control:nth-child(n+3) .symbol{background:#322c45}
+.providers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.providers span{border-radius:9px;padding:7px 12px;background:#252137;color:#e4def8;font-size:14px}
+.notice{border-left:3px solid var(--accent);padding:14px 18px;background:#201b31;border-radius:0 10px 10px 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:650}
+details p{padding:9px 0 0;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:480px){.actions .button{width:100%}.navlinks{gap:13px}.card{padding:18px}.toolbar{gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="#top">✦ Roleplay Relay</a><div class="navlinks"><a href="#install">Install</a><a href="#setup">Setup</a><a href="#features">Features</a><a href="#faq">FAQ</a></div></nav></header>
+<main id="top">
+<section class="hero">
+<h1>Let the story write itself.</h1>
+<p class="lead">Roleplay Relay generates and enhances your replies directly in Secrets.ai, using your preferred AI provider. Spend less time thinking of what to write and more time enjoying the story.</p>
+<div class="actions">
+<a class="button" href="https://gist.github.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab/raw/RoleplayRelay.user.js">Install Roleplay Relay</a>
+<a class="button secondary" href="https://gist.github.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab">View source on Gist</a>
+</div>
+<p class="meta">Version 1.2.7 · Beta testing · Free independent userscript</p>
+<p class="meta">Tested on Firefox for Android phones and tablets with Gemini API. Other browsers and providers have not been fully tested.</p>
+</section>
+<section id="install">
+<h2>Installation</h2>
+<ol class="steps">
+<li><strong>Install Tampermonkey</strong>Get the extension from the <a href="https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/">Firefox Add-ons store</a> or <a href="https://www.tampermonkey.net/">Tampermonkey's website</a> for your browser.</li>
+<li><strong>Install the userscript</strong>Tap <a href="https://gist.github.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab/raw/RoleplayRelay.user.js">Install Roleplay Relay</a> and confirm the installation in Tampermonkey. If it displays code instead, go to the Gist and use its Raw link, or copy the script into Tampermonkey's editor and save.</li>
+<li><strong>Reload Secrets.ai</strong>Open a chat to see the floating toolbar. No other userscript is required.</li>
+</ol>
+</section>
+<section id="setup">
+<h2>Initial setup</h2>
+<ol class="steps">
+<li><strong>Connect an AI provider</strong>Tap the gear icon. Select the provider and model, enter your own API key, review consent and save your configuration.</li>
+<li><strong>Calibrate chat capture</strong>In the Reply tab, select a message from each speaker and confirm the detected layout. Recalibrate if the website layout changes.</li>
+<li><strong>Choose your preferences</strong>Set your persona, writing perspective, custom instructions, reply length, enhancement mode and toolbar colors.</li>
+</ol>
+<div class="toolbar" aria-label="Toolbar controls, illustrative">
+<div class="control"><div class="symbol" aria-hidden="true">✧</div>Generate</div>
+<div class="control"><div class="symbol" aria-hidden="true">🪄</div>Enhance</div>
+<div class="control"><div class="symbol" aria-hidden="true">⚙</div>Settings</div>
+<div class="control"><div class="symbol" aria-hidden="true">⛶</div>Fullscreen</div>
+</div>
+<p class="muted">Generate replaces the current draft. Enhance rewrites the draft in your selected mode and can be repeated. Replies are inserted for review, never sent automatically.</p>
+</section>
+<section id="features">
+<h2>Features</h2>
+<div class="grid">
+<article class="card"><h3>Context-aware replies</h3><p>Automatic chat capture, character name detection and one-tap reply generation.</p></article>
+<article class="card"><h3>Five enhancement modes</h3><p>Full Reply Expansion (default), Gradual Expansion, Maximum Expansion, Polish Only and Concise Rewrite.</p></article>
+<article class="card"><h3>Your writing style</h3><p>Custom personas, perspectives, instructions and lengths. Grammar, spelling, formatting and continuity improvements.</p></article>
+<article class="card"><h3>Secrets.ai formatting</h3><p>Actions in asterisks, dialogue without quotation marks, and message length handling.</p></article>
+<article class="card"><h3>Customizable toolbar</h3><p>Free-floating by default, optional edge snapping, customizable colors and chat-only controls.</p></article>
+<article class="card"><h3>Immersive mode</h3><p>Fullscreen on supported browsers. Designed as a standalone tool that should coexist with other userscripts.</p></article>
+</div>
+</section>
+<section id="providers">
+<h2>Supported AI providers</h2>
+<div class="providers"><span>Gemini</span><span>OpenAI</span><span>Claude</span><span>Grok</span><span>DeepSeek</span><span>OpenRouter</span><span>Venice AI</span></div>
+<p>Bring your own API key. API access, available models and charges depend on the chosen provider; consumer subscriptions are not a substitute for API credentials.</p>
+<div class="notice"><h3>Getting started with Gemini</h3><p>Gemini 3.5 Flash-Lite is a recommended starting point for free-tier use, subject to current availability and limits. Reply generation and enhancement both use the API.</p><a href="https://aistudio.google.com/apikey">Get a Gemini API key</a> · <a href="https://aistudio.google.com/rate-limit">Check rate limits</a></div>
+<p class="meta">Model output remains subject to the provider's policies and safeguards.</p>
+</section>
+<section id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>Will it send messages automatically?</summary><p>No. Generated or enhanced replies are inserted into the message composer so you can review, edit or discard them before sending.</p></details>
+<details><summary>Why does chat capture fail?</summary><p>Make sure you are in an actual chat and complete calibration with one separate message from each speaker. If the site changes its layout, calibration may need to be repeated.</p></details>
+<details><summary>Why did my API request fail?</summary><p>Check your API key, model availability, account quota and provider billing settings. Free-tier quotas may change and are shared by generation and enhancement requests.</p></details>
+<details><summary>Why doesn't fullscreen hide my browser bar?</summary><p>Fullscreen depends on browser and device support. Some browsers retain their interface or restrict fullscreen.</p></details>
+<details><summary>Is my chat private?</summary><p>The webpage is a static guide and does not collect API keys or chat messages. The installed userscript shares captured context with the selected AI provider when generating or enhancing replies. Review that provider's privacy policies before use.</p></details>
+<details><summary>Can I use other browsers and providers?</summary><p>They may work, but testing so far has been limited to Firefox on Android phones and tablets with Gemini API. Feedback is welcome.</p></details>
+</section>
+<section id="changes">
+<h2>Current release</h2>
+<div class="card"><h3>Version 1.2.7 · Beta</h3><p>Includes selectable enhancement modes, cohesive full-draft rewriting, character identity grounding, seven API providers, customizable toolbar controls and fullscreen support.</p><p>For script revisions, see the <a href="https://gist.github.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab/revisions">Gist revision history</a>.</p></div>
+</section>
+</main>
+<footer>Roleplay Relay is free, independent and community-made. Not affiliated with, endorsed by or supported by Secrets.ai. API usage charges may apply.</footer>
+</body>
+</html>
