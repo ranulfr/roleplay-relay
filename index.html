@@ -23,6 +23,45 @@ section{margin:0 0 clamp(54px,7vw,90px);scroll-margin-top:20px}.grid{display:gri
 @media(max-width:480px){nav{gap:10px}.navlinks{gap:8px 15px;font-size:13px}main{padding-top:9px}.hero{padding-top:25px}.hero h1{font-size:clamp(2.85rem,12.5vw,4.05rem)}.card{padding:19px}.install-platform{padding:17px}.steps li{padding-left:52px}.steps li:before{left:12px}.toolbar{gap:5px}.symbol{width:44px;height:44px}.control{font-size:11px}#length .card{padding:16px}section{margin-bottom:53px}.notice{padding:15px 17px}details{padding:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.mode-link,.screen-open{transition:none}.button:hover{transform:none}}
 
+
+/* The decorative hero buttons orbit independently beneath the headline.
+   They cannot intercept taps; the real install and update actions remain above. */
+.hero-title-stage{position:relative;isolation:isolate;display:flow-root;margin:-10px 0 0;padding:10px 0 0}
+.hero-title-stage h1{position:relative;z-index:2;text-shadow:0 2px 15px #100f1880}
+.hero-orbit{position:absolute;z-index:0;inset:-18px -9px 8px;pointer-events:none;overflow:hidden;isolation:isolate}
+
+.hero-orbit-tile{position:absolute;left:var(--start-x);top:var(--start-y);width:clamp(55px,8.7vw,104px);aspect-ratio:1;display:grid;place-items:center;border-radius:25%;color:#d6c3ff;background:#6945b4;opacity:.35;box-shadow:0 12px 35px #0b061e65;transform:translate(-50%,-50%) rotate(var(--start-angle));animation:relay-hero-orbit 36s linear infinite;animation-delay:var(--delay)}
+.hero-orbit-tile svg{display:block;width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero-orbit-tile.orbit-2{background:#8057c6;color:#e8d7ff}.hero-orbit-tile.orbit-3{background:#59416d;color:#e1d1f8}.hero-orbit-tile.orbit-4{background:#49415d;color:#c8b7ec}.hero-orbit-tile.orbit-5{background:#584775;color:#e1d0ff}
+@keyframes relay-hero-orbit{
+0%,100%{left:83%;top:17%;transform:translate(-50%,-50%) rotate(-12deg) scale(.97)}
+10%{left:95%;top:36%;transform:translate(-50%,-50%) rotate(0deg) scale(1.08)}
+20%{left:96%;top:65%;transform:translate(-50%,-50%) rotate(15deg) scale(1.05)}
+30%{left:80%;top:86%;transform:translate(-50%,-50%) rotate(4deg) scale(.94)}
+40%{left:56%;top:95%;transform:translate(-50%,-50%) rotate(-9deg) scale(.86)}
+50%{left:30%;top:90%;transform:translate(-50%,-50%) rotate(-3deg) scale(.90)}
+60%{left:13%;top:77%;transform:translate(-50%,-50%) rotate(12deg) scale(.97)}
+70%{left:7%;top:44%;transform:translate(-50%,-50%) rotate(-2deg) scale(1.02)}
+80%{left:13%;top:18%;transform:translate(-50%,-50%) rotate(-16deg) scale(.95)}
+90%{left:46%;top:7%;transform:translate(-50%,-50%) rotate(-7deg) scale(.88)}
+}
+/* High-contrast installation update button, including Safari/iOS. */
+#update .button{background:#c5acff;color:#1d1238;box-shadow:0 5px 18px #0e081e24}
+#update .button:hover{background:#e1d0ff;color:#1d1238}
+@media(max-width:850px){.hero-orbit{inset:-15px -8px 8px}.hero-orbit-tile{width:clamp(55px,12vw,92px);opacity:.30}}
+@media(max-width:480px){.hero-orbit{inset:-10px -6px 10px}.hero-orbit-tile{width:clamp(50px,17vw,74px);opacity:.26}.hero-title-stage h1{text-shadow:0 2px 13px #100f187f}#update .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.hero-orbit-tile{animation:none}}
+
+
+/* Give the orbit real breathing room rather than clipping the floating tiles.
+   The horizontal inset keeps the rotated tiles inside the viewport even at
+   the extreme points of the orbit on small screens. */
+.hero-orbit{inset:-8px clamp(24px,4vw,48px) 22px;overflow:visible}
+.hero-title-stage{overflow:visible}
+.release-line,.hero .lead,.hero .actions{position:relative;z-index:3}
+@media(max-width:850px){.hero-orbit{inset:-8px clamp(24px,5vw,40px) 20px;overflow:visible}}
+@media(max-width:480px){.hero-orbit{inset:0 26px 22px;overflow:visible}.hero-orbit-tile{width:clamp(44px,16vw,65px)}}
+
 </style>
 </head>
 <body>
@@ -30,7 +69,7 @@ section{margin:0 0 clamp(54px,7vw,90px);scroll-margin-top:20px}.grid{display:gri
 <main id="top">
 <section class="hero">
 <div class="release-line"><span>v1.5.7 · Beta</span><span>Free independent userscript</span><span id="releaseVersion" hidden></span></div>
-<div class="hero-grid"><div><h1>Let the story <span>write itself.</span></h1>
+<div class="hero-grid"><div><div class="hero-title-stage"><div class="hero-orbit" aria-hidden="true"><span class="hero-orbit-tile orbit-1" style="--start-x:83%;--start-y:17%;--start-angle:-12deg;--delay:-0.0s"><svg class="idle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span><span class="hero-orbit-tile orbit-2" style="--start-x:96%;--start-y:65%;--start-angle:15deg;--delay:-7.2s"><svg class="idle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg></span><span class="hero-orbit-tile orbit-3" style="--start-x:56%;--start-y:95%;--start-angle:-9deg;--delay:-14.4s"><svg class="idle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span class="hero-orbit-tile orbit-4" style="--start-x:13%;--start-y:77%;--start-angle:12deg;--delay:-21.6s"><svg class="idle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span><span class="hero-orbit-tile orbit-5" style="--start-x:13%;--start-y:18%;--start-angle:-16deg;--delay:-28.8s"><svg class="idle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span></div><h1>Let the story <span>write itself.</span></h1></div>
 <p class="lead">Roleplay Relay generates and enhances your replies in Secrets.ai, using your preferred AI provider or an AI app through Handoff mode. Spend less time thinking of what to write and more time enjoying the story.</p>
 <div class="actions">
 <a class="button" href="#install">Install Roleplay Relay</a>
@@ -56,7 +95,7 @@ section{margin:0 0 clamp(54px,7vw,90px);scroll-margin-top:20px}.grid{display:gri
 <p class="platform-note">Already own <a href="https://apps.apple.com/app/tampermonkey/id6738342400">Tampermonkey for Safari</a> (paid)? You can follow the Tampermonkey workflow instead. Do not enable Relay in both managers simultaneously.</p>
 <p class="platform-note">See the <a href="https://github.com/quoid/userscripts#usage">official Userscripts setup guide</a>.</p></article></div>
 <div class="notice warning update-box"><h3>iOS compatibility is experimental</h3><p>v1.5.7 includes an asynchronous storage and clipboard adapter for Userscripts. Handoff is the recommended starting point for Safari; API requests may be blocked by Safari or provider cross-origin restrictions. Test the connection before relying on API mode. Fullscreen, keyboard positioning and extension menu commands may differ. No live iPhone or iPad test has been completed.</p></div>
-<div class="notice update-box" id="update"><h3>Updating an existing installation</h3><p>Open the latest script using the Update button. In Tampermonkey, confirm replacement. In Userscripts, open its Safari popup and confirm the update or replace the existing script file in the selected folder, then reopen the popup and reload Secrets.ai. Avoid duplicate copies. If reinstalling the same version, overwrite the existing script manually if the manager does not offer an update.</p><a class="button secondary" href="https://gist.githubusercontent.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab/raw/RoleplayRelay.user.js">Update Roleplay Relay</a></div>
+<div class="notice update-box" id="update"><h3>Updating an existing installation</h3><p>Open the latest script using the Update button. In Tampermonkey, confirm replacement. In Userscripts, open its Safari popup and confirm the update or replace the existing script file in the selected folder, then reopen the popup and reload Secrets.ai. Avoid duplicate copies. If reinstalling the same version, overwrite the existing script manually if the manager does not offer an update.</p><a class="button" href="https://gist.githubusercontent.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab/raw/RoleplayRelay.user.js">Update Roleplay Relay</a></div>
 </section>
 <section id="setup">
 <h2>Initial setup</h2>
