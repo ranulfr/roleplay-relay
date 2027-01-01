@@ -80,6 +80,25 @@ section{margin:0 0 clamp(54px,7vw,90px);scroll-margin-top:20px}.grid{display:gri
  #features .card:hover, .screen-card:hover { translate:0 -3px; }
 }
 @media print { .rr-reveal-ready { opacity:1!important; animation:none!important; } }
+
+.hero .actions .hero-resource-links{display:flex;flex:0 0 100%;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:6px;color:#a99bbd}
+.hero .actions .hero-resource-links .button.text-link{width:auto;min-height:36px;padding:6px 0;font-size:.9rem;white-space:nowrap;box-shadow:none;border:0;transform:none}
+@media(max-width:360px){.hero .actions .hero-resource-links{gap:8px}.hero .actions .hero-resource-links .button.text-link{font-size:.8rem}}
+</style>
+<style id="header-spacing-refinement">
+/* Compact hero entry and stronger wordmark at every viewport. */
+nav{padding-top:14px;padding-bottom:14px}
+.brand{font-size:28px;flex-shrink:0;letter-spacing:-.045em}
+.brand-mark{flex-basis:46px;width:46px;height:46px}
+main{padding-top:12px}
+.hero{padding-top:clamp(12px,2vw,26px)}
+@media(max-width:600px){nav{padding-top:10px;padding-bottom:10px}.brand{font-size:25px}.brand-mark{flex-basis:40px;width:40px;height:40px}main{padding-top:8px}.hero{padding-top:12px}}
+</style>
+<style id="sticky-frosted-navigation">
+body > header{position:sticky;top:0;z-index:100;background:#100f18f2;box-shadow:0 1px 0 rgba(190,170,230,.08)}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){body > header{background:rgba(16,15,24,.78);-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%)}}
+html{scroll-padding-top:var(--rr-nav-height,120px)}
+section{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -109,8 +128,7 @@ section{margin:0 0 clamp(54px,7vw,90px);scroll-margin-top:20px}.grid{display:gri
 <div class="actions">
 <a class="button" href="#install">Install Roleplay Relay</a>
 <a class="button secondary" href="https://gist.githubusercontent.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab/raw/RoleplayRelay.user.js">Update Roleplay Relay</a>
-<a class="button secondary text-link" href="https://gist.github.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab">View source on Gist ↗</a>
-<a class="button secondary text-link" href="https://discord.com/channels/1312207116626558976/1588151324611059783" target="_blank" rel="noopener noreferrer">Discuss on Discord ↗</a>
+<div class="hero-resource-links"><a class="button secondary text-link" href="https://gist.github.com/ranulfr/a0f0b4574c5d66e300a6503e8626e9ab">View source on Gist ↗</a><span aria-hidden="true">·</span><a class="button secondary text-link" href="https://discord.com/channels/1312207116626558976/1588151324611059783" target="_blank" rel="noopener noreferrer">Discuss on Discord ↗</a></div>
 </div>
 </div><aside class="hero-aside"><h2>Choose how you write</h2><a class="mode-link" href="#providers"><strong>API mode →</strong><span>Generate or enhance in one tap using your own API key.</span></a><a class="mode-link" href="#handoff"><strong>Handoff mode →</strong><span>Use the AI apps or subscriptions you already have, without an API key.</span></a></aside></div>
 <p class="meta">First time? Install the extension before Relay. Already installed? Update opens the latest script; follow your extension’s installation prompt.</p>
@@ -524,6 +542,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  }
  addEventListener('hashchange', revealAnchor);
  revealAnchor();
+})();
+</script>
+<script>
+(() => {
+ const header=document.querySelector('body > header');
+ if(!header)return;
+ const update=()=>document.documentElement.style.setProperty('--rr-nav-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+ update();
+ if('ResizeObserver' in window)new ResizeObserver(update).observe(header);
+ window.addEventListener('resize',update,{passive:true});
 })();
 </script>
 </body>
